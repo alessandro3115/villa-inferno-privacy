@@ -59,16 +59,17 @@
       const android = document.getElementById("android-link");
       ios.href = config.iosUrl;
       android.href = config.androidUrl;
-      document.getElementById("coming-soon").hidden = true;
-      document.getElementById("go-live").hidden = false;
+      const manualChoice = new URLSearchParams(window.location.search).has("scegli");
+      document.getElementById("coming-soon").hidden = !manualChoice;
+      document.getElementById("go-live").hidden = manualChoice;
       document.getElementById("store-list").hidden = false;
       const ua = navigator.userAgent || "";
       const isApple = /iPhone|iPad|iPod/i.test(ua) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       const isAndroid = /Android/i.test(ua);
       const target = isApple ? config.iosUrl : isAndroid ? config.androidUrl : "";
-      if (target) window.location.replace(target);
-      else document.getElementById("go-live").textContent =
+      if (target && !manualChoice) window.location.replace(target);
+      else if (!manualChoice) document.getElementById("go-live").textContent =
         "Scegli lo store del tuo dispositivo.";
     }
   </script>
