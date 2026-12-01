@@ -33,7 +33,7 @@
     <div class="subtitle">THE ZEN CIRCUS<br>OFFICIAL FAN CLUB</div>
     <div class="line"></div>
     <p class="motto">Fatta dai fan, per i fan.</p>
-    <div id="coming-soon" class="status">Disponibile a breve su App Store e Google Play.</div>
+    <div id="coming-soon" class="status">Disponibile ora su App Store e Google Play.</div>
     <div id="go-live" class="status" hidden>Ti stiamo indirizzando allo store del tuo telefono…</div>
     <div class="store-list" id="store-list" hidden>
       <a class="store-link" id="ios-link" href="#" rel="noopener">Scarica su App Store</a>
@@ -47,9 +47,9 @@
     // Attivare solo quando ENTRAMBE le schede pubbliche degli store sono raggiungibili.
     // Questo file è indipendente dall'app Flutter e dal progetto Supabase.
     const config = {
-      published: false,
-      iosUrl: "",
-      androidUrl: ""
+      published: true,
+      iosUrl: "https://apps.apple.com/app/villa-inferno/id6835131987",
+      androidUrl: "https://play.google.com/store/apps/details?id=it.villainferno.fanclub"
     };
     const ready = config.published &&
       /^https:\/\//.test(config.iosUrl) &&
